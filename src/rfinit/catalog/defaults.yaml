@@ -1,0 +1,12 @@
+defaults:
+  project_intent: test-automation
+  automation_type: web
+  library: browser
+  package_manager: pip
+  reporting: default
+  ci: github
+  robotcode: true
+  vscode_settings: true
+  include_examples: true
+  conflict_mode: abort
+  python_version: "3.10"

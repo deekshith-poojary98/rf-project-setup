@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Robot Framework
+output.xml
+log.html
+report.html
+results/
+
+{% if reporting == "allure" -%}
+# Allure
+output/allure/
+allure-results/
+allure-report/
+{% endif -%}
+
+# IDE
+.idea/
+.vscode/*.code-workspace

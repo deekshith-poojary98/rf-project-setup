@@ -1,0 +1,9 @@
+compatibility:
+  web:
+    libraries: [browser, selenium]
+  api:
+    libraries: [requestslibrary]
+  mobile:
+    libraries: [appiumlibrary]
+  desktop:
+    libraries: [rpaframework]

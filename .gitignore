@@ -1,0 +1,14 @@
+.venv/
+.cursor/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tmp/
+dist/
+*.egg-info/
+
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/

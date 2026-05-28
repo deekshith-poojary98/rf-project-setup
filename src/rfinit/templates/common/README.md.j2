@@ -1,0 +1,99 @@
+# {{ project_name }}
+
+Robot Framework project scaffolded with [rfinit](https://github.com/your-org/rfinit).
+
+## Stack
+
+| | |
+|---|---|
+| Intent | `{{ project_intent }}` |
+| Domain | `{{ automation_type }}` |
+| Library | `{{ library_label }}` |
+| Packages | `{{ package_manager }}` |
+| Reporting | `{{ reporting }}` |
+| CI | `{{ ci }}` |
+
+{% if uses_web_browser_layout -%}
+## Layout
+
+Web UI automation (RF Browser):
+
+```
+tests/ui/       # suites
+resources/      # shared keywords
+pages/          # page objects
+locators/       # locator maps (starter example)
+config/         # environments (starter example)
+data/           # test data
+```
+
+{% elif library == "custom" -%}
+## Layout
+
+Generic Robot Framework scaffold — add libraries in `pyproject.toml` as you need them.
+
+```
+{{ test_target }}    # suites
+resources/           # shared keywords
+```
+
+{% else -%}
+## Layout
+
+```
+{{ test_target }}    # suites
+resources/           # shared keywords
+```
+
+> This combination is **preview** in rfinit alpha. Expect to adjust deps and CI before production use.
+
+{% endif -%}
+## Quick start
+
+```bash
+{% if package_manager == "uv" -%}
+uv sync
+{% if library == "browser" -%}
+uv run rfbrowser init
+{% endif -%}
+{% if reporting == "allure" -%}
+uv run robot --listener allure_robotframework {{ test_target }}
+allure serve output/allure
+{% else -%}
+uv run robot {{ test_target }}
+{% endif -%}
+{% elif package_manager == "poetry" -%}
+poetry install
+{% if library == "browser" -%}
+poetry run rfbrowser init
+{% endif -%}
+{% if reporting == "allure" -%}
+poetry run robot --listener allure_robotframework {{ test_target }}
+allure serve output/allure
+{% else -%}
+poetry run robot {{ test_target }}
+{% endif -%}
+{% else -%}
+python -m pip install -e .
+{% if library == "browser" -%}
+rfbrowser init
+{% endif -%}
+{% if reporting == "allure" -%}
+robot --listener allure_robotframework {{ test_target }}
+allure serve output/allure
+{% else -%}
+robot {{ test_target }}
+{% endif -%}
+{% endif -%}
+```
+
+{% if library == "browser" and uses_web_browser_layout -%}
+The starter smoke test opens [example.com](https://example.com) in headless Chromium.
+
+{% endif -%}
+{% if reporting == "allure" -%}
+## Allure
+
+Results go to `output/allure`. See `reporting/ALLURE.md`. Install the [Allure CLI](https://allurereport.org/docs/install/) to view HTML reports.
+
+{% endif -%}

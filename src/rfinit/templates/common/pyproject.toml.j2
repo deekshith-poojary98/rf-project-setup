@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{ project_slug }}"
+version = "0.1.0"
+description = "Robot Framework automation project scaffolded by rfinit."
+requires-python = ">=3.10"
+dependencies = [
+{% if library == "custom" -%}
+  "robotframework>=7.0.1",
+{% else -%}
+{% if library == "browser" -%}
+  "robotframework-browser>=18.0.0",
+{% elif library == "selenium" -%}
+  "robotframework-seleniumlibrary>=6.0.0",
+{% elif library == "appiumlibrary" -%}
+  "robotframework-appiumlibrary>=2.1.0",
+{% elif library == "rpaframework" -%}
+  "rpaframework>=29.0.0",
+{% else -%}
+  "robotframework-requests>=0.9.7",
+{% endif -%}
+  "robotframework>=7.0.1",
+{% endif -%}
+{% if reporting == "allure" -%}
+  "allure-robotframework>=2.13.5",
+{% endif -%}
+]
+
+[tool.robot]
+outputdir = "results"

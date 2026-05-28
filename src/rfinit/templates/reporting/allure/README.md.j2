@@ -1,0 +1,27 @@
+# Allure reporting
+
+This project is configured for Allure Report with Robot Framework.
+
+## Run tests with Allure listener
+
+```bash
+{% if package_manager == "uv" -%}
+uv run robot --listener allure_robotframework {{ test_target }}
+{% elif package_manager == "poetry" -%}
+poetry run robot --listener allure_robotframework {{ test_target }}
+{% else -%}
+robot --listener allure_robotframework {{ test_target }}
+{% endif -%}
+```
+
+Results are collected under `output/allure/` by default.
+
+## View the report
+
+Install the Allure CLI (requires Java), then:
+
+```bash
+allure serve output/allure
+```
+
+Official docs: https://allurereport.org/docs/robotframework/

@@ -1,0 +1,9 @@
+*** Settings ***
+Documentation    Smoke test — opens example.com in headless Chromium.
+Resource         ../../resources/common.resource
+
+*** Test Cases ***
+Smoke Test
+    Open Example Application
+    Get Title    equals    Example Domain
+    Close Example Page

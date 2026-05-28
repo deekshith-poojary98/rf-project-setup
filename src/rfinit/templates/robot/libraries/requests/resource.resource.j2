@@ -1,0 +1,8 @@
+*** Settings ***
+Library    RequestsLibrary
+
+*** Keywords ***
+Run Starter Keyword
+    Create Session    demo    https://api.github.com
+    ${response}=    GET On Session    demo    /zen
+    Status Should Be    200    ${response}

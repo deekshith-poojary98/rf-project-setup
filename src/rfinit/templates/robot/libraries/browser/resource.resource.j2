@@ -1,0 +1,9 @@
+*** Settings ***
+Library    Browser
+
+*** Keywords ***
+Run Starter Keyword
+    New Browser    chromium    headless=true
+    New Page    https://example.com
+    Get Title    equals    Example Domain
+    Close Browser

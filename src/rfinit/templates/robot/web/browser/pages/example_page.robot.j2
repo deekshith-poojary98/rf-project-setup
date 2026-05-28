@@ -1,0 +1,11 @@
+*** Settings ***
+Documentation    Page object for example.com.
+Library          Browser
+
+*** Keywords ***
+Open Example Page
+    New Browser    chromium    headless=true
+    New Page    https://example.com
+
+Close Example Page
+    Close Browser

@@ -1,0 +1,9 @@
+stages:
+  - test
+
+robot_tests:
+  stage: test
+  image: python:3.10
+  script:
+    - pip install robotframework
+    - robot tests

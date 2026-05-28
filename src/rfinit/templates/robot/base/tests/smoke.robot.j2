@@ -1,0 +1,11 @@
+*** Settings ***
+Documentation    Starter smoke test.
+Resource         ../resources/keywords.resource
+
+*** Test Cases ***
+Smoke Test
+{% if library == "custom" -%}
+    Log Ready
+{% else -%}
+    Run Starter Keyword
+{% endif -%}

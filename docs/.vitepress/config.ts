@@ -99,7 +99,7 @@ export default defineConfig({
     darkModeSwitchLabel: "Theme",
     footer: {
       message: "Public alpha · Web · Browser · uv · GitHub",
-      copyright: "MIT License",
+      copyright: "Apache-2.0",
     },
     editLink: {
       pattern: `${githubRepo}/edit/main/docs/:path`,
